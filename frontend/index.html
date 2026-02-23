@@ -2,58 +2,185 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Платформа Курсов</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; }
-        .course-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
-        .course-title { margin: 0 0 10px 0; color: #333; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORE School | Создавай будущее</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <h1>Доступные курсы</h1>
-    
-    <div id="courses-container">
-        <p>Загрузка курсов...</p>
+    <div class="animated-bg">
+        <div class="grid-bg"></div> <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
     </div>
 
-    <script>
-        // Функция для загрузки данных из нашего API
-        async function loadCourses() {
-            try {
-                // Делаем GET-запрос к FastAPI
-                const response = await fetch('/courses');
-                const data = await response.json();
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">CORE<span>.</span></a>
+            
+            <div class="nav-links">
+                <a href="#about">О нас</a>
+                <a href="#courses">Направления</a>
+                <a href="#practice">Практика</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="dashboard.html" class="btn-outline">Админка</a>
+                <a href="#" class="btn-primary">Начать</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">🔥 Открыт набор на новый поток</div>
+            <h1>Программируй.<br> Оптимизируй.<br> <span class="highlight">Побеждай.</span></h1>
+            <p>Глубокое погружение в Python, C++ и архитектуру баз данных. Пиши реальный код, разрабатывай сложные алгоритмы и создавай проекты, которыми можно гордиться.</p>
+            
+            <div class="hero-buttons">
+                <a href="#courses" class="btn-primary btn-large">Выбрать курс</a>
+                <a href="#demo" class="btn-secondary btn-large">Как мы учим?</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="about">
+        <div class="container">
+            <h2 class="section-title hidden">Почему <span>CORE.</span></h2>
+            <div class="features-grid">
                 
-                const container = document.getElementById('courses-container');
-                container.innerHTML = ''; // Очищаем текст "Загрузка..."
+                <div class="feature-card hidden">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Современный стек</h3>
+                    <p>Изучаем только то, что востребовано: разработка надежных API на FastAPI, работа с базами данных SQLite и продвинутый Python.</p>
+                </div>
 
-                if (data.courses.length === 0) {
-                    container.innerHTML = '<p>База данных пока пуста. Курсов нет.</p>';
-                    return;
-                }
+                <div class="feature-card hidden" style="transition-delay: 0.2s">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Математика в коде</h3>
+                    <p>От численных методов до теории вероятностей и математической физики. Мы учим не просто писать код, а понимать фундаментальную логику.</p>
+                </div>
 
-                // Перебираем курсы и создаем HTML-карточки
-                data.courses.forEach(course => {
-                    const card = document.createElement('div');
-                    card.className = 'course-card';
-                    card.innerHTML = `
-                        <h2 class="course-title">${course.title}</h2>
-                        <p>${course.description}</p>
-                        <small>ID Автора: ${course.author_id}</small>
-                    `;
-                    container.appendChild(card);
-                });
+                <div class="feature-card hidden" style="transition-delay: 0.4s">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>Реальные проекты</h3>
+                    <p>Никакой скучной теории. Отрабатываем сложные концепции на практике, создавая реальные приложения и алгоритмы (например, непробиваемый ИИ для крестиков-ноликов).</p>
+                </div>
 
-            } catch (error) {
-                console.error("Ошибка при загрузке:", error);
-                document.getElementById('courses-container').innerHTML = '<p>Ошибка подключения к API</p>';
-            }
-        }
+            </div>
+        </div>
+    </section>
 
-        // Запускаем функцию при загрузке страницы
-        loadCourses();
-    </script>
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title hidden">Популярные <span>направления</span></h2>
+            <p class="section-subtitle hidden">Выберите курс, чтобы начать свой путь в профессиональную разработку.</p>
+            
+            <div class="courses-grid">
+                
+                <div class="course-card hidden">
+                    <div class="course-content">
+                        <span class="course-tag">C++ / Алгоритмы</span>
+                        <h3>C++ Pro: Структуры данных и оптимизация</h3>
+                        <p>Погружение в низкоуровневую логику, работу с памятью и создание высокопроизводительных алгоритмов с нуля.</p>
+                    </div>
+                    <div class="course-footer">
+                        <div class="author">
+                            <div class="author-avatar">А</div>
+                            <span>Преподаватель: Амирхан</span>
+                        </div>
+                        <a href="#" class="btn-outline btn-small">Подробнее</a>
+                    </div>
+                </div>
 
+                <div class="course-card hidden" style="transition-delay: 0.2s">
+                    <div class="course-content">
+                        <span class="course-tag">Python / Backend</span>
+                        <h3>Backend-разработка на FastAPI</h3>
+                        <p>Полный цикл создания серверной части: маршрутизация, интеграция с базами данных и развертывание современных API.</p>
+                    </div>
+                    <div class="course-footer">
+                        <div class="author">
+                            <div class="author-avatar">А</div>
+                            <span>Преподаватель: Амирхан</span>
+                        </div>
+                        <a href="#" class="btn-outline btn-small">Подробнее</a>
+                    </div>
+                </div>
+
+                <div class="course-card hidden" style="transition-delay: 0.4s">
+                    <div class="course-content">
+                        <span class="course-tag">Math / Physics</span>
+                        <h3>Математическая физика для IT</h3>
+                        <p>Сложные концепции простым языком. Подготовка базы для решения нестандартных задач и работы с вычислениями.</p>
+                    </div>
+                    <div class="course-footer">
+                        <div class="author">
+                            <div class="author-avatar">А</div>
+                            <span>Преподаватель: Амирхан</span>
+                        </div>
+                        <a href="#" class="btn-outline btn-small">Подробнее</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="practice" id="practice">
+        <div class="container">
+            <h2 class="section-title hidden">Почувствуй <span>код</span></h2>
+            <p class="section-subtitle hidden">Мы учим писать красивый и эффективный код. Посмотри, как рождается логика.</p>
+            
+            <div class="terminal-wrapper hidden">
+                <div class="terminal-header">
+                    <div class="term-btns">
+                        <span class="term-btn close"></span>
+                        <span class="term-btn min"></span>
+                        <span class="term-btn max"></span>
+                    </div>
+                    <div class="term-title">amirhan@core-macbook:~</div>
+                </div>
+                <div class="terminal-body">
+                    <pre><code id="typewriter"></code><span class="cursor">|</span></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <a href="#" class="logo">CORE<span>.</span></a>
+                <p>Платформа для тех, кто хочет стать настоящим инженером, а не просто кодером.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#about">О нас</a>
+                <a href="#courses">Курсы</a>
+                <a href="#practice">Практика</a>
+                <a href="dashboard.html">Панель управления</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CORE School. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
 </body>
 </html>

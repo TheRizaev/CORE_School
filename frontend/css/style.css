@@ -1,0 +1,712 @@
+/* --- Глобальные переменные --- */
+:root {
+    --bg-dark: #09090b; /* Глубокий черный */
+    --text-white: #fafafa;
+    --text-gray: #a1a1aa;
+    --accent-yellow: #facc15; /* Яркий современный желтый */
+    --accent-hover: #eab308;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+/* --- Анимированный фон --- */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #111 0%, var(--bg-dark) 100%);
+}
+
+/* Движущаяся кибер-сетка */
+.grid-bg {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 200vw; 
+    height: 200vh;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: moveGrid 15s linear infinite; /* Бесконечное движение */
+    z-index: 0;
+}
+
+@keyframes moveGrid {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-60px, -60px); }
+}
+
+/* --- Неоновые пятна (Автоматическое плавание) --- */
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    /* transition: transform 0.1s ease-out;  <- УДАЛИЛИ ЭТУ СТРОКУ */
+    z-index: 1;
+    will-change: transform; /* Оптимизация производительности */
+}
+
+.glow-1 {
+    width: 400px; height: 400px;
+    background: var(--accent-yellow);
+    top: 10%; left: 10%;
+    /* Запускаем анимацию для первого пятна: 25 секунд, бесконечно, плавно */
+    animation: floatGlow1 25s infinite ease-in-out alternate;
+}
+
+.glow-2 {
+    width: 500px; height: 500px;
+    background: #ffffff;
+    bottom: 10%; right: 10%;
+    /* Запускаем анимацию для второго пятна: 30 секунд (чтобы не синхронно), бесконечно */
+    animation: floatGlow2 30s infinite ease-in-out alternate-reverse;
+}
+
+/* Траектории движения */
+@keyframes floatGlow1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        /* Двигаемся вправо-вниз и немного увеличиваемся */
+        transform: translate(300px, 150px) scale(1.1);
+    }
+    66% {
+        /* Двигаемся влево-вниз и уменьшаемся */
+        transform: translate(-100px, 400px) scale(0.9);
+    }
+    100% {
+        /* Возвращаемся ближе к центру */
+        transform: translate(100px, 200px) scale(1);
+    }
+}
+
+@keyframes floatGlow2 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        /* Двигаемся влево-вверх */
+        transform: translate(-250px, -100px) scale(1.05);
+    }
+    66% {
+        /* Двигаемся вправо-вверх */
+        transform: translate(150px, -300px) scale(0.95);
+    }
+    100% {
+        /* Возвращаемся */
+        transform: translate(-50px, -150px) scale(1);
+    }
+}
+/* Взлетающие частицы (Искры) */
+.particles {
+    position: absolute;
+    width: 100%; height: 100%;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+    width: 4px; height: 4px;
+    background-color: var(--accent-yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-yellow), 0 0 20px var(--accent-yellow);
+    animation: floatUp infinite ease-in;
+    opacity: 0;
+}
+
+/* Настраиваем разную скорость и задержку для каждой искры */
+.particle:nth-child(1) { left: 15%; animation-duration: 4s; animation-delay: 0s; }
+.particle:nth-child(2) { left: 35%; animation-duration: 6s; animation-delay: 2s; }
+.particle:nth-child(3) { left: 50%; animation-duration: 5s; animation-delay: 1s; width: 6px; height: 6px; }
+.particle:nth-child(4) { left: 65%; animation-duration: 7s; animation-delay: 3s; }
+.particle:nth-child(5) { left: 85%; animation-duration: 4.5s; animation-delay: 0.5s; }
+.particle:nth-child(6) { left: 95%; animation-duration: 5.5s; animation-delay: 2.5s; width: 3px; height: 3px; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}
+
+/* --- Навигация (Header) --- */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.header.scrolled {
+    background: rgba(9, 9, 11, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--text-white);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent-yellow);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-yellow);
+}
+
+/* Кнопки */
+.nav-actions { display: flex; gap: 15px; }
+
+.btn-primary, .btn-outline, .btn-secondary {
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-outline {
+    padding: 8px 18px;
+    border: 2px solid rgba(255,255,255,0.2);
+    color: var(--text-white);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent-yellow);
+    color: var(--accent-yellow);
+}
+
+.btn-primary {
+    padding: 10px 24px;
+    background: var(--accent-yellow);
+    color: var(--bg-dark);
+    border: 2px solid var(--accent-yellow);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(250, 204, 21, 0.2);
+}
+
+.btn-secondary {
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--text-white);
+    border: 2px solid var(--text-white);
+}
+
+.btn-secondary:hover {
+    background: var(--text-white);
+    color: var(--bg-dark);
+}
+
+.btn-large {
+    padding: 16px 36px;
+    font-size: 1.1rem;
+}
+
+/* Мобильный бургер */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 101;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: var(--text-white);
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+/* --- Главный экран (Hero) --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 900px;
+    z-index: 10;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(250, 204, 21, 0.1);
+    color: var(--accent-yellow);
+    border: 1px solid rgba(250, 204, 21, 0.2);
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+.highlight {
+    color: var(--accent-yellow);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--text-gray);
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* --- Анимация появления контента (Staggered Animation) --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content .badge,
+.hero-content h1,
+.hero-content p,
+.hero-buttons {
+    opacity: 0; 
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Задержки для последовательного появления */
+.hero-content .badge { animation-delay: 0.2s; }
+.hero-content h1 { animation-delay: 0.4s; }
+.hero-content p { animation-delay: 0.6s; }
+.hero-buttons { animation-delay: 0.8s; }
+
+/* --- Адаптивность (Мобильные устройства) --- */
+@media (max-width: 768px) {
+    .nav-links, .nav-actions {
+        display: none; 
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-large {
+        width: 100%;
+    }
+}
+
+
+/* --- Общие классы для секций --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.section-title span {
+    color: var(--accent-yellow);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+}
+
+/* --- Секция: Преимущества --- */
+.features {
+    background: linear-gradient(to bottom, transparent, rgba(9, 9, 11, 0.9));
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(250, 204, 21, 0.3);
+    box-shadow: 0 10px 30px rgba(250, 204, 21, 0.05);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: rgba(250, 204, 21, 0.1);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--text-white);
+}
+
+.feature-card p {
+    color: var(--text-gray);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* --- Секция: Курсы --- */
+.courses {
+    background: var(--bg-dark);
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+}
+
+.course-card {
+    background: rgba(20, 20, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.course-card:hover {
+    transform: scale(1.02);
+    border-color: var(--accent-yellow);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.course-content {
+    padding: 40px 30px 30px;
+    flex-grow: 1;
+}
+
+.course-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--accent-yellow);
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.course-content p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+.course-footer {
+    padding: 20px 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar {
+    width: 35px;
+    height: 35px;
+    background: var(--accent-yellow);
+    color: var(--bg-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.author span {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    font-weight: 600;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* --- Анимация появления при скролле (Intersection Observer) --- */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Секция: Практика (Терминал) --- */
+.practice {
+    padding: 80px 0 120px;
+    background: linear-gradient(to top, transparent, rgba(9, 9, 11, 0.9));
+}
+
+.terminal-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+}
+
+.terminal-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--accent-yellow);
+}
+
+.terminal-header {
+    background: #2d2d2d;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #111;
+}
+
+.term-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.term-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.term-btn.close { background: #ff5f56; }
+.term-btn.min { background: #ffbd2e; }
+.term-btn.max { background: #27c93f; }
+
+.term-title {
+    flex-grow: 1;
+    text-align: center;
+    color: #888;
+    font-size: 0.85rem;
+    font-family: monospace;
+    margin-right: 44px; /* Компенсация кнопок для центрирования */
+}
+
+.terminal-body {
+    padding: 30px;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+    min-height: 250px;
+    overflow-x: auto;
+}
+
+.terminal-body code {
+    color: #9cdcfe; /* Цвет переменных в VS Code */
+}
+
+.terminal-body .cursor {
+    display: inline-block;
+    width: 10px;
+    background-color: var(--accent-yellow);
+    color: var(--accent-yellow);
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- Подвал (Footer) --- */
+.footer {
+    background: #050505;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 20px 40px;
+}
+
+.footer-logo p {
+    color: var(--text-gray);
+    margin-top: 15px;
+    max-width: 300px;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-links a {
+    color: var(--text-gray);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    color: var(--accent-yellow);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #555;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+    }
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
