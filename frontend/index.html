@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Платформа Курсов</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; }
+        .course-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .course-title { margin: 0 0 10px 0; color: #333; }
+    </style>
+</head>
+<body>
+
+    <h1>Доступные курсы</h1>
+    
+    <div id="courses-container">
+        <p>Загрузка курсов...</p>
+    </div>
+
+    <script>
+        // Функция для загрузки данных из нашего API
+        async function loadCourses() {
+            try {
+                // Делаем GET-запрос к FastAPI
+                const response = await fetch('/courses');
+                const data = await response.json();
+                
+                const container = document.getElementById('courses-container');
+                container.innerHTML = ''; // Очищаем текст "Загрузка..."
+
+                if (data.courses.length === 0) {
+                    container.innerHTML = '<p>База данных пока пуста. Курсов нет.</p>';
+                    return;
+                }
+
+                // Перебираем курсы и создаем HTML-карточки
+                data.courses.forEach(course => {
+                    const card = document.createElement('div');
+                    card.className = 'course-card';
+                    card.innerHTML = `
+                        <h2 class="course-title">${course.title}</h2>
+                        <p>${course.description}</p>
+                        <small>ID Автора: ${course.author_id}</small>
+                    `;
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Ошибка при загрузке:", error);
+                document.getElementById('courses-container').innerHTML = '<p>Ошибка подключения к API</p>';
+            }
+        }
+
+        // Запускаем функцию при загрузке страницы
+        loadCourses();
+    </script>
+
+</body>
+</html>
