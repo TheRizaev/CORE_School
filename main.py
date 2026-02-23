@@ -1,7 +1,6 @@
 from fastapi import FastAPI
-from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel # Добавили импорт для создания схем данных
+from pydantic import BaseModel
 import sqlite3
 
 app = FastAPI(title="API Онлайн-школы")
@@ -11,15 +10,13 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row 
     return conn
 
-# Создаем схему того, какие данные мы ждем от пользователя
 class CourseCreate(BaseModel):
     title: str
     description: str
     author_id: int
 
-@app.get("/")
-def read_root():
-    return RedirectResponse(url="/ui")
+# ВАЖНО: Мы удалили блок @app.get("/") с RedirectResponse, 
+# так как теперь корень сайта будет обрабатываться статикой.
 
 @app.get("/courses")
 def get_all_courses():
@@ -30,7 +27,6 @@ def get_all_courses():
     conn.close()
     return {"courses": courses}
 
-# НОВЫЙ ЭНДПОИНТ: обработка создания курса
 @app.post("/courses")
 def create_course(course: CourseCreate):
     conn = get_db_connection()
@@ -43,5 +39,7 @@ def create_course(course: CourseCreate):
     conn.close()
     return {"status": "success", "message": "Курс успешно добавлен!"}
 
-# Монтирование статики всегда в конце
-app.mount("/ui", StaticFiles(directory="frontend", html=True), name="frontend")
+# ИЗМЕНЕНИЕ ЗДЕСЬ: Меняем "/ui" на "/"
+# Это говорит FastAPI: всё, что лежит в папке frontend, доступно прямо на главной странице.
+# Файл index.html будет открываться автоматически благодаря html=True
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")

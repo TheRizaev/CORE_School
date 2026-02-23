@@ -1,3 +1,27 @@
+// --- Логика Прелоадера ---
+// Сразу блокируем скролл, чтобы пользователь не укрутил страницу вниз во время экрана загрузки
+document.body.classList.add('no-scroll');
+
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    
+    // Устанавливаем минимальное время отображения прелоадера (1.2 секунды = 1200 мс)
+    // Это гарантирует, что зритель успеет прочитать слово CORE
+    setTimeout(() => {
+        // Запускаем плавное затухание черного экрана
+        preloader.classList.add('fade-out');
+        
+        // Возвращаем возможность скроллить сайт
+        document.body.classList.remove('no-scroll');
+        
+        // Удаляем сам код прелоадера из браузера, чтобы он не мешал кликать на кнопки
+        setTimeout(() => {
+            preloader.remove();
+        }, 800); // 800мс - это время, совпадающее с transition в CSS
+        
+    }, 1200); 
+});
+
 // Эффект появления прозрачного фона у Header при скролле вниз
 const header = document.getElementById('header');
 
